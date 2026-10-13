@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "782818464392",
+    "project_id": "why-did-i-do-thatt",
+    "storage_bucket": "why-did-i-do-thatt.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:782818464392:android:8cbb3d326c133146ff453d",
+        "android_client_info": {
+          "package_name": "com.example.why_did_i_do_that"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC1sBveNByNntR5d8rzHXFjqL7_KfLqJ44"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
