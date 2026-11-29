@@ -196,7 +196,7 @@ class _StatPageState extends State<StatPage> {
           padding: const EdgeInsets.all(16),
           children: [
             const Text(
-              'Your Statistics',
+              'Statistics',
               style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 6),
@@ -205,7 +205,7 @@ class _StatPageState extends State<StatPage> {
 
             // SECTION 1: RATINGS OVER TIME
             _buildSectionTitle('Ratings Over Time'),
-            const Text('See how your daily state changes across your check-ins. Swipe sideways to see the full timeline.'),
+            const Text('See how your daily state changes across check-ins. Swipe sideways to see the full timeline.'),
             const SizedBox(height: 12),
             _buildMoodLineChart(chronologicalCheckIns),
             const SizedBox(height: 28),
@@ -230,7 +230,7 @@ class _StatPageState extends State<StatPage> {
             const SizedBox(height: 28),
 
             // SECTION 4: HIGH PERFORMANCE FORMULA
-            _buildSectionTitle('High Performance Formula'),
+            _buildSectionTitle('When are you High Performing?'),
             const Text(
               'What was going on in the check-ins where you felt your best?',
             ),
@@ -278,7 +278,7 @@ class _StatPageState extends State<StatPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              'Your ratings over time',
+              'ratings over time',
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 20),
@@ -690,9 +690,9 @@ class _StatPageState extends State<StatPage> {
 
     if (best.length < minRecipeSamples) {
       return _messageCard(
-        'Your best check-ins have mood, energy and focus of 4 or 5 and '
+        'The best check-ins have mood, energy and focus of 4 or 5 and '
         'stress of 1 or 2. You have ${best.length} so far. Once you have '
-        '$minRecipeSamples, your recipe will appear here.',
+        '$minRecipeSamples, your formula for high performance will appear here.',
       );
     }
 

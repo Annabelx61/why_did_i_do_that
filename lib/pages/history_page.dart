@@ -32,7 +32,7 @@ class HistoryPage extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           children: [
             const Text(
-              'Your History',
+              'History',
               style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
