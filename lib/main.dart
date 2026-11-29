@@ -1,29 +1,42 @@
-import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/material.dart';
 
-// This is the main entry point of the application.
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'pages/home_page.dart';
 import 'pages/stat_page.dart';
-import 'pages/feedback_page.dart';
+import 'pages/history_page.dart';
 import 'pages/settings_page.dart';
 
 // Firebase
-import 'firebase_options.dart';
+import 'Services/firebase_options.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // Initialize Firebase
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  // Starts the app
+  // Sign in anonymously 
+  if (FirebaseAuth.instance.currentUser == null) {
+    await FirebaseAuth.instance.signInAnonymously();
+  }
+
+  // Start the app
   runApp(const WhyDidIDoThatApp());
 }
 
-
-class WhyDidIDoThatApp extends StatelessWidget {
+class WhyDidIDoThatApp extends StatefulWidget {
   const WhyDidIDoThatApp({super.key});
+
+  @override
+  State<WhyDidIDoThatApp> createState() => _WhyDidIDoThatAppState();
+}
+
+class _WhyDidIDoThatAppState extends State<WhyDidIDoThatApp> {
+  ThemeMode themeMode = ThemeMode.light;
 
   @override
   Widget build(BuildContext context) {
@@ -31,14 +44,36 @@ class WhyDidIDoThatApp extends StatelessWidget {
       title: 'Why did I do that?',
       theme: ThemeData(
         useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF7667A8),
+          brightness: Brightness.light,
+        ),
       ),
-      home: const MyHomePage(),
+      darkTheme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF7667A8),
+          brightness: Brightness.dark,
+        ),
+      ),
+      themeMode: themeMode,
+      home: MyHomePage(
+        themeMode: themeMode,
+        onThemeModeChanged: (mode) => setState(() => themeMode = mode),
+      ),
     );
   }
 }
 
 class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key});
+  final ThemeMode themeMode;
+  final ValueChanged<ThemeMode> onThemeModeChanged;
+
+  const MyHomePage({
+    super.key,
+    required this.themeMode,
+    required this.onThemeModeChanged,
+  });
 
   @override
   State<MyHomePage> createState() => _MyHomePageState();
@@ -46,51 +81,49 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
   int selectedPage = 0;
-
-  final List<Widget> pages = [
-    const HomePage(),
-    const StatPage(),
-    const FeedbackPage(),
-    const SettingsPage()
-  ];
+  int musicOption = 0;
 
   @override
   Widget build(BuildContext context) {
+    final pages = [
+      const HomePage(),
+      const StatPage(),
+      const HistoryPage(),
+      SettingsPage(
+        themeMode: widget.themeMode,
+        onThemeModeChanged: widget.onThemeModeChanged,
+        musicOption: musicOption,
+        onMusicOptionChanged: (option) =>
+            setState(() => musicOption = option),
+      ),
+    ];
 
-    var scaffold = Scaffold(
-
-        backgroundColor: const Color.fromARGB(255, 219, 216, 234),
-
+    return Scaffold(
+      backgroundColor: Theme.of(context).colorScheme.surface,
       body: pages[selectedPage],
- 
       bottomNavigationBar: NavigationBar(
         selectedIndex: selectedPage,
- 
         onDestinationSelected: (index) {
           setState(() {
             selectedPage = index;
           });
         },
- 
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),
             selectedIcon: Icon(Icons.home),
             label: 'Home',
           ),
- 
           NavigationDestination(
             icon: Icon(Icons.bar_chart_outlined),
             selectedIcon: Icon(Icons.bar_chart),
             label: 'Stats',
           ),
- 
           NavigationDestination(
-            icon: Icon(Icons.auto_awesome_outlined),
-            selectedIcon: Icon(Icons.auto_awesome),
-            label: 'Feedback',
+            icon: Icon(Icons.history_outlined),
+            selectedIcon: Icon(Icons.history),
+            label: 'History',
           ),
- 
           NavigationDestination(
             icon: Icon(Icons.settings_outlined),
             selectedIcon: Icon(Icons.settings),
@@ -99,6 +132,5 @@ class _MyHomePageState extends State<MyHomePage> {
         ],
       ),
     );
-    return scaffold;
   }
 }
