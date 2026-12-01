@@ -14,7 +14,7 @@ Check-ins include:
 - Hydration, exercise, and nutrition.
 - An optional written reflection.
 
-### 2. Stats – Understanding Patterns
+### 2. Stats  
 The Stats page turns saved check-ins into visual summaries.
 
 It includes:
@@ -25,10 +25,10 @@ It includes:
 
 The app uses descriptive statistics and correlation to explore relationships. These results show associations, not proof that one factor causes another.
 
-### 3. History – Reviewing Check-ins
+### 3. History 
 Users can view previous check-ins, review their answers, and revisit their written reflections.
 
-### 4. Settings – Personalization
+### 4. Settings
 Users can switch between light and dark mode and select a music preference for check-in time. Music playback is not yet implemented.
 
 ## Technology
@@ -47,15 +47,6 @@ For statistical analysis, the app uses averages, frequency counts, and Pearson c
 
 **An important limitation:** Correlation does not establish causation. The results are intended to support personal reflection rather than make scientific or medical conclusions.
 
-## Current Limitations
-
-- Check-ins are not yet separated by individual user.
-- Users cannot edit or delete saved entries within the app.
-- Session tracking is currently limited to morning check-ins.
-- Settings do not persist after restarting the app.
-- Music playback has not been implemented.
-- Statistical results become more meaningful as more check-in data is collected.
-
 ## Demo Data
 
-The project includes optional sample check-ins to demonstrate how the charts and statistics work. These records are intended for demonstrations and are not actual user observations. 
+The project includes sample check-ins to demonstrate how the charts and statistics work. These records are intended for demonstrations and are not actual user observations yet. 
