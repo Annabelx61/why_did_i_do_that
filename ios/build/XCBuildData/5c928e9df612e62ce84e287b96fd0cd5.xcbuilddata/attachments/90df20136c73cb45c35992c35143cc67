@@ -1,0 +1,4 @@
+module GoogleAppMeasurementIdentitySupportTarget {
+umbrella "/Users/annabel/Library/Developer/Xcode/DerivedData/Runner-bqrgowmwxgcjzhcsthqggjsfvhkl/SourcePackages/checkouts/GoogleAppMeasurement/GoogleAppMeasurementIdentitySupportWrapper/include"
+export *
+}

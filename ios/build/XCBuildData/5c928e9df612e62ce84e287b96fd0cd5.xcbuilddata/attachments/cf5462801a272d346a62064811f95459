@@ -1,0 +1,4 @@
+module FirebaseABTesting {
+umbrella header "/Users/annabel/Library/Developer/Xcode/DerivedData/Runner-bqrgowmwxgcjzhcsthqggjsfvhkl/SourcePackages/checkouts/firebase-ios-sdk/FirebaseABTesting/Sources/Public/FirebaseABTesting/FirebaseABTesting.h"
+export *
+}

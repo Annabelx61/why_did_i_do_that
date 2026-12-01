@@ -1,0 +1,4 @@
+module firebase_core_objc {
+umbrella "/Users/annabel/Desktop/Why Did I Do That?/why_did_i_do_that/ios/Flutter/ephemeral/Packages/.packages/firebase_core/Sources/firebase_core_objc/include"
+export *
+}

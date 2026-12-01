@@ -1,0 +1,4 @@
+module GoogleUtilities_AppDelegateSwizzler {
+umbrella "/Users/annabel/Library/Developer/Xcode/DerivedData/Runner-bqrgowmwxgcjzhcsthqggjsfvhkl/SourcePackages/checkouts/GoogleUtilities/GoogleUtilities/AppDelegateSwizzler/Public"
+export *
+}

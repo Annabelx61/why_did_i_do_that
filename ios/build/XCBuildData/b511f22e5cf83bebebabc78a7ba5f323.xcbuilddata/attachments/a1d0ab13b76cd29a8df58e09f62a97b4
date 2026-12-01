@@ -1,0 +1,4 @@
+module cloud_firestore_objc {
+umbrella "/Users/annabel/Desktop/Why Did I Do That?/why_did_i_do_that/ios/Flutter/ephemeral/Packages/.packages/cloud_firestore-7.2.0/Sources/cloud_firestore_objc/include"
+export *
+}

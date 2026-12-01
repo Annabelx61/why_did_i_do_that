@@ -1,0 +1,4 @@
+module FirebaseRemoteConfigInternal {
+umbrella "/Users/annabel/Library/Developer/Xcode/DerivedData/Runner-bqrgowmwxgcjzhcsthqggjsfvhkl/SourcePackages/checkouts/firebase-ios-sdk/FirebaseRemoteConfig/Sources/Public"
+export *
+}

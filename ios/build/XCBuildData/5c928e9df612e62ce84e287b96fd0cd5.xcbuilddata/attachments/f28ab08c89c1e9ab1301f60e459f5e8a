@@ -1,0 +1,4 @@
+module grpcppWrapper {
+umbrella "/Users/annabel/Library/Developer/Xcode/DerivedData/Runner-bqrgowmwxgcjzhcsthqggjsfvhkl/SourcePackages/checkouts/grpc-binary/grpcpp-Wrapper/include"
+export *
+}
