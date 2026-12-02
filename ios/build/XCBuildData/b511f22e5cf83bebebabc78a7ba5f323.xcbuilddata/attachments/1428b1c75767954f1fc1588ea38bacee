@@ -1,4 +1,0 @@
-module firebase_auth {
-header "firebase_auth-Swift.h"
-export *
-}

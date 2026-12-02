@@ -1,4 +1,0 @@
-module cloud_firestore {
-header "cloud_firestore-Swift.h"
-export *
-}

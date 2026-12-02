@@ -1,4 +1,0 @@
-module grpcWrapper {
-umbrella "/Users/annabel/Library/Developer/Xcode/DerivedData/Runner-bqrgowmwxgcjzhcsthqggjsfvhkl/SourcePackages/checkouts/grpc-binary/grpc-Wrapper/include"
-export *
-}

@@ -1,4 +1,0 @@
-module abslWrapper {
-umbrella "/Users/annabel/Library/Developer/Xcode/DerivedData/Runner-bqrgowmwxgcjzhcsthqggjsfvhkl/SourcePackages/checkouts/abseil-cpp-binary/absl-Wrapper/include"
-export *
-}

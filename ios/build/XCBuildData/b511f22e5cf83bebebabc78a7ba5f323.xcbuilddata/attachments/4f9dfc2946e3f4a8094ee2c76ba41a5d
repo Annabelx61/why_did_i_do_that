@@ -1,4 +1,0 @@
-module firebase_core {
-header "firebase_core-Swift.h"
-export *
-}
