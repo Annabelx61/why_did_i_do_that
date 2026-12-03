@@ -15,8 +15,7 @@ class StatPage extends StatefulWidget {
 class _StatPageState extends State<StatPage> {
   final CheckInService checkInService = CheckInService();
 
-  late final Stream<List<CheckIn>> _checkInStream = checkInService
-      .getCheckIns();
+  late final Stream<List<CheckIn>> _checkInStream = checkInService.getCheckIns();
 
   static const int minCorrelationSamples = 5;
 
@@ -66,10 +65,7 @@ class _StatPageState extends State<StatPage> {
   }
 
   List<_Habit> get _habits => [
-    _Habit(
-      'Sleep',
-      (c) => _scoreValues([if (c.sleep != null) c.sleep!], _sleepLookup),
-    ),
+    _Habit('Sleep', (c) => _scoreValues([if (c.sleep != null) c.sleep!], _sleepLookup),),
     _Habit('Exercise', (c) => _scoreValues(c.exercise, _exerciseLookup)),
     _Habit('Hydration', (c) => _scoreValues(c.hydration, _hydrationLookup)),
     _Habit('Nutrition', (c) => _scoreValues(c.nutrition, _nutritionLookup)),
@@ -683,9 +679,7 @@ class _StatPageState extends State<StatPage> {
   Widget _buildHighPerformanceCard(List<CheckIn> checkIns) {
 
     final best = checkIns
-        .where(
-          (c) => c.mood >= 4 && c.energy >= 4 && c.focus >= 4 && c.stress <= 2,
-        )
+        .where((c) => c.mood >= 4 && c.energy >= 4 && c.focus >= 4 && c.stress <= 2,)
         .toList();
 
     if (best.length < minRecipeSamples) {
