@@ -1,4 +1,3 @@
-
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
@@ -80,14 +79,26 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  int selectedPage = 0;
+  int selectedPage = 1;
   int musicOption = 0;
 
   @override
   Widget build(BuildContext context) {
     final pages = [
-      const HomePage(),
-      const StatPage(),
+      HomePage(
+        onCheckInSaved: () {
+          setState(() {
+            selectedPage = 1;
+          });
+        },
+      ),
+      StatPage(
+        onCheckInPressed: () {
+          setState(() {
+            selectedPage = 0;
+          });
+        },
+      ),
       const HistoryPage(),
       SettingsPage(
         themeMode: widget.themeMode,
