@@ -1,12 +1,19 @@
 import 'dart:math' as math;
 
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
+
 import 'package:why_did_i_do_that/Services/check_in.dart';
 import 'package:why_did_i_do_that/Services/check_in_service.dart';
 
 class StatPage extends StatefulWidget {
-  const StatPage({super.key});
+  final VoidCallback onCheckInPressed;
+
+  const StatPage({
+    super.key,
+    required this.onCheckInPressed,
+  });
 
   @override
   State<StatPage> createState() => _StatPageState();
@@ -188,52 +195,67 @@ class _StatPageState extends State<StatPage> {
 
         final chronologicalCheckIns = checkIns.reversed.toList();
 
-        return ListView(
+        return Scaffold(
+          appBar: AppBar(
+            title: const Text('Statistics'),
+            actions: [
+              Padding(
+                padding: const EdgeInsets.only(right: 12),
+                child: FilledButton.icon(
+                  onPressed: widget.onCheckInPressed,
+                  icon: const Icon(Icons.add),
+                  label: const Text('Check In'),
+                ),
+              ),
+            ],
+          ),
+
+        body: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            const Text(
-              'Statistics',
-              style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
-            ),
+            // const Text(
+            //  'Statistics',
+            //  style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+            // ),
             const SizedBox(height: 6),
             Text('Based on ${checkIns.length} check-ins'),
             const SizedBox(height: 24),
 
             // SECTION 1: RATINGS OVER TIME
             _buildSectionTitle('Ratings Over Time'),
-            const Text('See how your daily state changes across check-ins. Swipe sideways to see the full timeline.'),
+            // const Text('See how your daily state changes across check-ins. Swipe sideways to see the full timeline.'),
             const SizedBox(height: 12),
             _buildMoodLineChart(chronologicalCheckIns),
             const SizedBox(height: 28),
 
             // SECTION 2: HABIT CORRELATION MATRIX
             _buildSectionTitle('Which Habits Matter Most?'),
-            const Text(
-              'How sleep, exercise, hydration and nutrition move '
-              'together with mood, energy, stress and focus.',
-            ),
+            // const Text(
+            //   'How sleep, exercise, hydration and nutrition move '
+            //   'together with mood, energy, stress and focus.',
+            // ),
             const SizedBox(height: 12),
             _buildHabitMatrix(checkIns),
             const SizedBox(height: 28),
 
             // SECTION 3: TRIGGER -> RESPONSE HEATMAP
             _buildSectionTitle('What Leads to What?'),
-            const Text(
-              'When a situation came up, how often did you respond each way?',
-            ),
+            // const Text(
+            //   'When a situation came up, how often did you respond each way?',
+            // ),
             const SizedBox(height: 12),
             _buildTriggerResponseHeatmap(checkIns),
             const SizedBox(height: 28),
 
             // SECTION 4: HIGH PERFORMANCE FORMULA
             _buildSectionTitle('When are you High Performing?'),
-            const Text(
-              'What was going on in the check-ins where you felt your best?',
-            ),
+            // const Text(
+            //   'What was going on in the check-ins where you felt your best?',
+            // ),
             const SizedBox(height: 12),
             _buildHighPerformanceCard(checkIns),
             const SizedBox(height: 28),
-          ],
+          ],),
         );
       },
     );
