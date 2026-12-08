@@ -3,7 +3,12 @@ import 'package:why_did_i_do_that/Services/check_in.dart';
 import 'package:why_did_i_do_that/Services/check_in_service.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  final VoidCallback onCheckInSaved;
+
+  const HomePage({
+    super.key,
+    required this.onCheckInSaved,
+  });
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -24,8 +29,12 @@ class _HomePageState extends State<HomePage> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Check-in saved successfully!')),
+        const SnackBar(content: Text('Check-in saved successfully!')
+        ),
       );
+
+      widget.onCheckInSaved();
+
     } catch (error) {
       if (!mounted) return;
 
