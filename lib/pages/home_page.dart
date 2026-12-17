@@ -163,10 +163,10 @@ class _CheckInFormState extends State<CheckInForm> {
               ?.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 4),
-        Text(
-          'Fill in this quick Check-In to see how you are doing.',
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
+        // Text(
+        //   'Fill in this quick Check-In to see how you are doing.',
+        //   style: Theme.of(context).textTheme.bodyMedium,
+        // ),
         const SizedBox(height: 18),
         _buildRating(
           icon: Icons.mood_outlined,
@@ -339,17 +339,17 @@ class _CheckInFormState extends State<CheckInForm> {
             text: 'Personal reflection',
           ),
           const SizedBox(height: 6),
-          const Text(
-            'Take a moment to write about how you feel.',
-            style: TextStyle(fontSize: 12, color: Colors.grey),
-          ),
+          // const Text(
+          //   'Take a moment to write about how you feel.',
+          //   style: TextStyle(fontSize: 12, color: Colors.grey),
+          // ),
           const SizedBox(height: 10),
           TextField(
             controller: reflectionController,
             minLines: 4,
             maxLines: 7,
             decoration: InputDecoration(
-              hintText: 'What is on your mind? What happened today? Why might you be feeling this way?',
+              // hintText: 'What is on your mind? What happened today? Why might you be feeling this way?',
               hintStyle: const TextStyle(fontSize: 13),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
@@ -368,7 +368,6 @@ class _CheckInFormState extends State<CheckInForm> {
     widget.onSave(
       CheckIn(
         dateTime: DateTime.now(),
-        session: 'Morning',
         mood: mood,
         energy: energy,
         stress: stress,

@@ -42,7 +42,7 @@ class HistoryPage extends StatelessWidget {
             ...checkIns.map((checkIn) {
               return Card(
                 child: ListTile(
-                  title: Text('${checkIn.session} Check-In'),
+                  title: const Text('Check-In'),
                   subtitle: Text(
                     '${checkIn.dateTime.toLocal().toString().substring(0, 16)}\n'
                     'Mood: ${checkIn.mood}/5  •  '
@@ -88,7 +88,7 @@ class CheckInDetailPage extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         children: [
           Text(
-            '${checkIn.session} Check-In',
+            'Check-In',
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),

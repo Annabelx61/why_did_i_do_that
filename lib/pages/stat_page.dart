@@ -490,11 +490,11 @@ class _StatPageState extends State<StatPage> {
               children: tableRows,
             ),
             const SizedBox(height: 12),
-            const Text(
-              'Positive (light blue) values mean the two tend to rise together. '
-              'Negative (red) values mean one tends to fall as the other rises. A dash means there is not enough data yet',
-              style: TextStyle(fontSize: 12, color: Colors.grey),
-            ),
+            // const Text(
+            //   'Positive (light blue) values mean the two tend to rise together. '
+            //   'Negative (red) values mean one tends to fall as the other rises. A dash means there is not enough data yet',
+            //   style: TextStyle(fontSize: 12, color: Colors.grey),
+            // ),
           ],
         ),
       ),
@@ -713,7 +713,7 @@ class _StatPageState extends State<StatPage> {
     }
 
     final bestCounts = _countFactors(best);
-    final overallCounts = _countFactors(checkIns);
+    // final overallCounts = _countFactors(checkIns);
 
     final sections = <Widget>[];
 
@@ -738,14 +738,14 @@ class _StatPageState extends State<StatPage> {
 
       for (final entry in inCategory.take(2)) {
         final bestPercent = entry.value / best.length;
-        final overallPercent =
-            (overallCounts[entry.key] ?? 0) / checkIns.length;
+        // final overallPercent =
+        //     (overallCounts[entry.key] ?? 0) / checkIns.length;
 
         sections.add(
           _percentRow(
             label: entry.key.$2,
             percent: bestPercent,
-            comparison: overallPercent,
+            // comparison: overallPercent,
           ),
         );
       }
@@ -759,10 +759,10 @@ class _StatPageState extends State<StatPage> {
           children: [
             ...sections,
             const SizedBox(height: 12),
-            const Text(
-              'The percent is how often an answer appeared in the best check-ins. "Overall" is how often it appears in all of it.',
-              style: TextStyle(fontSize: 12, color: Colors.grey),
-            ),
+            // const Text(
+            //   'The percent is how often an answer appeared in the best check-ins. "Overall" is how often it appears in all of it.',
+            //   style: TextStyle(fontSize: 12, color: Colors.grey),
+            // ),
           ],
         ),
       ),
@@ -772,7 +772,7 @@ class _StatPageState extends State<StatPage> {
   Widget _percentRow({
     required String label,
     required double percent,
-    required double comparison,
+    // required double comparison,
   }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
@@ -783,15 +783,15 @@ class _StatPageState extends State<StatPage> {
             '${(percent * 100).round()}%',
             style: const TextStyle(fontWeight: FontWeight.bold),
           ),
-          const SizedBox(width: 10),
-          SizedBox(
-            width: 80,
-            child: Text(
-              'overall ${(comparison * 100).round()}%',
-              textAlign: TextAlign.right,
-              style: const TextStyle(color: Colors.grey, fontSize: 12),
-            ),
-          ),
+          // const SizedBox(width: 10),
+          // SizedBox(
+          //   width: 80,
+          //   child: Text(
+          //     'overall ${(comparison * 100).round()}%',
+          //     textAlign: TextAlign.right,
+          //     style: const TextStyle(color: Colors.grey, fontSize: 12),
+          //   ),
+          // ),
         ],
       ),
     );

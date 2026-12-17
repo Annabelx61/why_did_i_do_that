@@ -1,7 +1,6 @@
 
 class CheckIn {
   final DateTime dateTime;
-  final String session;
 
   final int mood;
   final int energy;
@@ -21,7 +20,6 @@ class CheckIn {
 
   const CheckIn({
     required this.dateTime,
-    required this.session,
     required this.mood,
     required this.energy,
     required this.stress,
@@ -40,7 +38,6 @@ class CheckIn {
   Map<String, dynamic> toMap() {
     return {
       'dateTime': dateTime.toIso8601String(),
-      'session': session,
       'mood': mood,
       'energy': energy,
       'stress': stress,
@@ -60,7 +57,6 @@ class CheckIn {
   factory CheckIn.fromMap(Map<String, dynamic> map) {
     return CheckIn(
       dateTime: DateTime.parse(map['dateTime'] as String),
-      session: map['session'] as String,
       mood: (map['mood'] as num).toInt(),
       energy: (map['energy'] as num).toInt(),
       stress: (map['stress'] as num).toInt(),
